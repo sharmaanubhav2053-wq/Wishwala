@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff4757">
+  <title>WishWala - Viral WhatsApp Status & Wishes</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body { background: #f1f2f6; color: #2f3542; padding-bottom: 40px; }
+    header { background: linear-gradient(135deg, #ff4757, #ff6b81); color: white; text-align: center; padding: 20px 15px; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    header h1 { font-size: 24px; margin-bottom: 5px; }
+    header p { font-size: 13px; opacity: 0.9; }
+    .container { max-width: 480px; margin: 15px auto; padding: 0 15px; }
+    .ad-box { background: #dfe4ea; border: 1px dashed #a4b0be; text-align: center; padding: 12px; margin: 15px 0; border-radius: 8px; font-size: 12px; color: #57606f; }
+    .card { background: white; padding: 18px; border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); margin-bottom: 15px; }
+    label { display: block; font-weight: bold; margin-bottom: 6px; font-size: 14px; }
+    input, select { width: 100%; padding: 12px; border: 1px solid #ced6e0; border-radius: 10px; font-size: 15px; margin-bottom: 15px; outline: none; }
+    input:focus, select:focus { border-color: #ff4757; }
+    .preview-box { background: linear-gradient(135deg, #fff0f3, #ffe3e8); border: 2px solid #ff4757; padding: 20px; border-radius: 12px; text-align: center; margin-bottom: 15px; }
+    .preview-text { font-size: 17px; font-weight: 600; color: #2f3542; line-height: 1.5; white-space: pre-line; }
+    .sender-name { margin-top: 10px; font-size: 15px; font-weight: bold; color: #ff4757; }
+    .btn-whatsapp { display: block; width: 100%; background: #25D366; color: white; text-align: center; padding: 14px; border: none; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; text-decoration: none; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); }
+    .btn-copy { display: block; width: 100%; background: #3742fa; color: white; text-align: center; padding: 12px; border: none; border-radius: 12px; font-size: 15px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>✨ WishWala ✨</h1>
+  <p>Apne Naam Ka Viral WhatsApp Wish Card Banayein!</p>
+</header>
+
+<div class="container">
+  <!-- TOP AD SLOT (Yahan baad mein Adsterra Banner Code dalega) -->
+  <div class="ad-box" id="top-ad">Advertisement Space</div>
+
+  <div class="card">
+    <label for="userName">1. Apna Naam Likhein:</label>
+    <input type="text" id="userName" placeholder="Jaise: Anubhav Sharma" oninput="updateWish()">
+
+    <label for="category">2. Category Chunein:</label>
+    <select id="category" onchange="updateWish()">
+      <option value="gm">☀️ Good Morning (Suprabhat)</option>
+      <option value="bhakti">🙏 Jai Shree Ram / Bhakti</option>
+      <option value="bday">🎂 Happy Birthday</option>
+      <option value="love">❤️ Love & Romantic Shayari</option>
+      <option value="gn">🌙 Good Night (Shubh Ratri)</option>
+    </select>
+
+    <div class="preview-box">
+      <div class="preview-text" id="wishMessage">☀️ Nayi subah, nayi umeed aur nayi khushiyon ke saath aapka din mangalmay ho! 🙏✨</div>
+      <div class="sender-name" id="senderDisplay">~ Aapka Apna Dost</div>
+    </div>
+
+    <button class="btn-whatsapp" onclick="shareWhatsApp()">📲 WhatsApp Par Share Karein</button>
+    <button class="btn-copy" onclick="copyWish()">📋 Message Copy Karein</button>
+  </div>
+
+  <!-- BOTTOM AD SLOT (Yahan baad mein Adsterra Banner Code dalega) -->
+  <div class="ad-box" id="bottom-ad">Advertisement Space</div>
+</div>
+
+<script>
+  const wishes = {
+    gm: "☀️ Nayi subah, nayi umeed aur nayi khushiyon ke saath aapka din mangalmay ho! 🙏✨\n\nGood Morning! 🌻",
+    bhakti: "🚩 Har sankat ka hal hoga, aaj nahi toh kal hoga. Vishwas rakho Prabhu par, sab kuch mangal hoga! 🙏🕉️\n\nJai Shree Ram! 🚩",
+    bday: "🎂 Khushiyon se bhara har pal ho aapka, har sapna poora ho aapka! Janamdin ki bahut-bahut badhai! 🎉🥳",
+    love: "❤️ Dil ki har dhadkan mein bas aapka hi naam hai, aapki muskurahat hi meri khushi ka inaam hai! 💖🌹",
+    gn: "🌙 Chandani raat mein sitaron ka saath ho, meethi neend aur pyare khwabon ki barsaat ho! ✨😴\n\nGood Night! 🌟"
+  };
+
+  function updateWish() {
+    const name = document.getElementById('userName').value.trim();
+    const cat = document.getElementById('category').value;
+    document.getElementById('wishMessage').innerText = wishes[cat];
+    document.getElementById('senderDisplay').innerText = name ? `~ ${name} ki taraf se` : "~ Aapka Apna Dost";
+  }
+
+  function shareWhatsApp() {
+    const msg = document.getElementById('wishMessage').innerText;
+    const sender = document.getElementById('senderDisplay').innerText;
+    const appLink = window.location.href;
+    const fullText = `${msg}\n\n*${sender}*\n\n👇 Apne naam ka aisa hi sundar card banayein:\n${appLink}`;
+    window.open(`https://whatsapp.com{encodeURIComponent(fullText)}`, '_blank');
+  }
+
+  function copyWish() {
+    const msg = document.getElementById('wishMessage').innerText;
+    const sender = document.getElementById('senderDisplay').innerText;
+    const appLink = window.location.href;
+    navigator.clipboard.writeText(`${msg}\n\n${sender}\n\nApne naam ka card banayein: ${appLink}`);
+    alert("Message copy ho gaya hai!");
+  }
+</script>
+
+</body>
+</html>
